@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina PDF Reader & Editor</title>
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- PDF.js and pdf-lib -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Upload Screen -->
+    <div id="upload-screen" class="screen full-page glass-overlay">
+        <div class="upload-container">
+            <div class="logo">
+                <span class="material-icons title-icon">picture_as_pdf</span>
+                <h1>Lumina PDF</h1>
+            </div>
+            <p>A fast, private, and beautiful PDF viewing & annotation tool.</p>
+            
+            <label for="file-upload" class="upload-btn">
+                <span class="material-icons">upload_file</span>
+                Select PDF Document
+            </label>
+            <input type="file" id="file-upload" accept="application/pdf" />
+        </div>
+    </div>
+
+    <!-- Main Workspace Screen -->
+    <div id="workspace-screen" class="screen hidden">
+        <!-- Top Toolbar -->
+        <header class="toolbar top-toolbar">
+            <div class="toolbar-section">
+                <button class="icon-btn" id="btn-close" title="Close Document">
+                    <span class="material-icons">close</span>
+                </button>
+                <div class="document-title" id="doc-title">Untitled.pdf</div>
+            </div>
+            
+            <div class="toolbar-section pagination-controls">
+                <button class="icon-btn" id="btn-prev" title="Previous Page">
+                    <span class="material-icons">chevron_left</span>
+                </button>
+                <div class="page-indicator">
+                    <input type="number" id="page-num" value="1" min="1" />
+                    <span>/ <span id="page-count">--</span></span>
+                </div>
+                <button class="icon-btn" id="btn-next" title="Next Page">
+                    <span class="material-icons">chevron_right</span>
+                </button>
+            </div>
+            
+            <div class="toolbar-section zoom-controls">
+                <button class="icon-btn" id="btn-zoom-out" title="Zoom Out">
+                    <span class="material-icons">remove</span>
+                </button>
+                <span id="zoom-val">100%</span>
+                <button class="icon-btn" id="btn-zoom-in" title="Zoom In">
+                    <span class="material-icons">add</span>
+                </button>
+            </div>
+
+            <div class="toolbar-section">
+                <button class="primary-btn" id="btn-export" title="Export Edited Document">
+                    <span class="material-icons">save_alt</span>
+                    Export
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <div class="workspace-body">
+            <!-- Sidebar / Tools -->
+            <aside class="sidebar">
+                <div class="tool-section">
+                    <h3>Tools</h3>
+                    <button class="tool-btn active" id="tool-pan" title="Pan / View Document">
+                        <span class="material-icons">pan_tool</span>
+                    </button>
+                    <button class="tool-btn" id="tool-text" title="Add Text">
+                        <span class="material-icons">text_fields</span>
+                    </button>
+                </div>
+                
+                <div class="tool-settings hidden" id="text-settings">
+                    <h3>Text Properties</h3>
+                    <div class="setting-group">
+                        <label>Size</label>
+                        <input type="number" id="font-size" value="16" min="8" max="72">
+                    </div>
+                    <div class="setting-group">
+                        <label>Color</label>
+                        <input type="color" id="font-color" value="#000000">
+                    </div>
+                    <button class="danger-btn" id="btn-delete-text" disabled>
+                        <span class="material-icons">delete</span> Remove Selected
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Viewer Area -->
+            <main class="viewer-container" id="viewer-container">
+                <div class="canvas-wrapper" id="canvas-wrapper">
+                    <canvas id="pdf-canvas"></canvas>
+                    <div id="text-layer" class="text-layer"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
